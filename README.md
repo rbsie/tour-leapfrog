@@ -91,7 +91,7 @@ python scripts/compare_models.py
 
 ### Own datasets
 To use your own datasets, use a CSV file with one row per city with the columns `city`, `country`,
-`lat` and `lon` (in degrees), and at least 3 cities. The first city is the default depot.
+`lat` and `lon` (in degrees), and at least 3 cities (at least 5 for the QTSP+ model). The first city is the default depot.
 
 ## Notes
 - The model grows quickly with the number of cities, so solving to optimality may take very long for
