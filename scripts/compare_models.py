@@ -6,8 +6,6 @@ Every run is logged and the results are saved in a JSON file:
   'scripts/logs/<timestamp>_model_comparison_<cuts>/<cities>_<model>.log'
 - the main results are saved in 'scripts/results/<timestamp>_model_comparison_<cuts>.json'
 
-To run only some models or instances, use 'run_models.py'.
-
 Usage: python scripts/compare_models.py
 """
 
