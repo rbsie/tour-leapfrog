@@ -1,2 +1,4 @@
 __pycache__/
 .venv/
+scripts/results/
+scripts/logs/
