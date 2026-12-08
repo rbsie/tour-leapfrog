@@ -3,8 +3,8 @@ Comparison of all Models
 
 Every run is logged and the results are saved in a JSON file:
 - the complete Gurobi log of every instance and model is saved in
-  'scripts/logs/<timestamp>_model_comparison_<cuts>/<cities>_<model>.log'
-- the main results are saved in 'scripts/results/<timestamp>_model_comparison_<cuts>.json'
+  'scripts/logs/<timestamp>/<cities>_<model>.log'
+- the main results are saved in 'scripts/results/<timestamp>.json'
 
 Usage: python scripts/compare_models.py
 """
