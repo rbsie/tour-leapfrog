@@ -38,7 +38,8 @@ GUROBI_STATUS = {
 
 def get_route(var, depot=0):
     """
-    Reconstructs a route, i.e. a list of city indices, starting and ending at the depot, from the arc variables.
+    Reconstructs a route, i.e. a list of city indices, starting and ending at the depot,
+    from the arc variables.
     """
     # save the succeeding city for each city in a dictionary
     # successor[i] = j, if ``var`` (u, v, or w) is 1 for the edge (i, j)
@@ -183,7 +184,8 @@ def solve(cities_df, open_tour=False, timeout_sec=60, mip_gap=None, model_type="
 
     if open_tour:
         # dummy depot as index 0; the concert cities are index 1, ..., num_cities
-        dist_model = add_dummy_depot_to_distances(distances, num_cities) # adds dummy depot (index 0) with distance 0 to all cities
+        # adds dummy depot (index 0) with distance 0 to all cities
+        dist_model = add_dummy_depot_to_distances(distances, num_cities)
         n = num_cities # number of concert cities (without the dummy depot)
     else:
         # the first city is the depot (index 0); the concert cities are index 1, ..., num_cities - 1
@@ -191,7 +193,8 @@ def solve(cities_df, open_tour=False, timeout_sec=60, mip_gap=None, model_type="
         n = num_cities - 1 # number of concert cities (without the depot)
 
     if model_type == "QTSP+" and subtour_cuts != "fractional":
-        raise RuntimeError("The model 'QTSP+' is only available with the subtour cuts 'fractional'.")
+        raise RuntimeError("The model 'QTSP+' is only available with the subtour cuts "
+                           "'fractional'.")
 
     # start route of the nearest neighbour heuristic
     if mip_start:
@@ -200,7 +203,8 @@ def solve(cities_df, open_tour=False, timeout_sec=60, mip_gap=None, model_type="
         start_route, start_obj = (None, None)
 
     # build model
-    model, *variables = MODELS[model_type].build_model(dist_model, n, **BUILD_ARGS.get(model_type, {}))
+    model, *variables = MODELS[model_type].build_model(
+        dist_model, n, **BUILD_ARGS.get(model_type, {}))
 
     # DFJ subtour elimination in the callback (QTSP+ is set up in 'qtsp_plus.py')
     if model_type in ("DFJ", "S", "QTSP"):
@@ -220,7 +224,8 @@ def solve(cities_df, open_tour=False, timeout_sec=60, mip_gap=None, model_type="
     if improve_heuristic:
         init_improvement(model, model_type, variables, dist_model, n)
 
-    # start solver, the models in CALLBACK_MODELS add the subtour elimination constraints in the callback
+    # start solver, the models in CALLBACK_MODELS add the subtour elimination constraints
+    # in the callback
     callback = get_callback(model_type, improve_heuristic)
     if callback is None:
         model.optimize()

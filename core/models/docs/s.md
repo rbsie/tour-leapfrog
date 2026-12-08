@@ -1,6 +1,7 @@
 # S Model (One Variable for Both Stages)
 
-The DFJ model, but the stages are no longer distinguished. The variables $u_{ij}$, $v_{ij}$ and $x_i$ are replaced by a single variable $s_{ij}$.
+The DFJ model, but the stages are no longer distinguished. The variables $u_{ij}$, $v_{ij}$ and
+$x_i$ are replaced by a single variable $s_{ij}$.
 
 ## Sets and parameters
 - $n$: number of concert cities (without the depot).
@@ -10,8 +11,10 @@ The DFJ model, but the stages are no longer distinguished. The variables $u_{ij}
 - $d_{ij}$: distance from city $i$ to city $j$ in km, for $i, j \in V, \ i \neq j$.
 
 ## Variables
-- $w_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if the artist travels directly from city $i$ to city $j$, else $0$, for $i, j \in V, \ i \neq j$.
-- $s_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if one of the two stages travels directly from city $i$ to city $j$, else $0$, for $i, j \in V, \ i \neq j$.
+- $w_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if the artist travels directly from city $i$ to city $j$,
+  else $0$, for $i, j \in V, \ i \neq j$.
+- $s_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if one of the two stages travels directly from city $i$ to
+  city $j$, else $0$, for $i, j \in V, \ i \neq j$.
 
 ## Model
 
@@ -29,7 +32,10 @@ $$
 
 ## Summary
 - **Objective (16):** the same as (1), since $s_{ij}$ counts the trips of both stages.
-- **Depot (17):** both stages start and end at the depot, so two trips leave it and two trips enter it.
-- **Every concert on one stage (18):** every concert city is entered and left exactly once by a stage.
-- **Linking constraints (19):** if the artist travels $i \to j \to k$, a stage travels directly from $i$ to $k$, without deciding which one.
+- **Depot (17):** both stages start and end at the depot, so two trips leave it and two trips enter
+  it.
+- **Every concert on one stage (18):** every concert city is entered and left exactly once by a
+  stage.
+- **Linking constraints (19):** if the artist travels $i \to j \to k$, a stage travels directly from
+  $i$ to $k$, without deciding which one.
 

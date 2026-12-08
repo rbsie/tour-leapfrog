@@ -62,7 +62,8 @@ def write_results(result_file, settings, results):
         # pad the model names and every value to the same width, so the values form columns
         name_width = max(len(json.dumps(model)) for model in models) + 1
         keys = list(next(iter(models.values())))
-        widths = {key: max(len(json.dumps(values[key])) for values in models.values()) for key in keys}
+        widths = {key: max(len(json.dumps(values[key])) for values in models.values())
+                  for key in keys}
         rows = []
         for model, values in models.items():
             fields = []
@@ -75,14 +76,17 @@ def write_results(result_file, settings, results):
                 else:
                     value = value.rjust(widths[key]) + comma
                 fields.append(f'{json.dumps(key)}: {value}')
-            rows.append(f'      {json.dumps(model) + ":":<{name_width}} {{' + ' '.join(fields) + '}')
-        instances.append(f'    {json.dumps(instance)}: {{\n' + ',\n'.join(values_of_instance + rows) + '\n    }')
+            rows.append(f'      {json.dumps(model) + ":":<{name_width}} {{'
+                        + ' '.join(fields) + '}')
+        instances.append(f'    {json.dumps(instance)}: {{\n'
+                         + ',\n'.join(values_of_instance + rows) + '\n    }')
     lines.append('  "results": {\n' + ',\n'.join(instances) + '\n  }')
     lines.append('}')
     result_file.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
-def solve_instances(dataset, num_cities_list, models, time_limit, open_tour=False, mip_start=False, improve_heuristic=False, subtour_cuts='integer'):
+def solve_instances(dataset, num_cities_list, models, time_limit, open_tour=False,
+                    mip_start=False, improve_heuristic=False, subtour_cuts='integer'):
     """
     Solves every instance (the first k cities of the dataset) with every model, saves
     the Gurobi log of every solve and writes the results to a JSON file.
@@ -122,13 +126,14 @@ def solve_instances(dataset, num_cities_list, models, time_limit, open_tour=Fals
 
         for model_type in models:
             if model_type == 'QTSP+' and subtour_cuts != 'fractional':
-                print(f"\n--- {num_cities} cities, model QTSP+ skipped (only with subtour cuts 'fractional') ---")
+                print(f"\n--- {num_cities} cities, model QTSP+ skipped "
+                      "(only with subtour cuts 'fractional') ---")
                 continue
             print(f"\n--- {num_cities} cities, model {model_type} ---")
             log_file = log_dir / f"{num_cities}_{model_type}.log"
-            sol = solve(instance, open_tour=open_tour, timeout_sec=time_limit, mip_gap=None, model_type=model_type,
-                        log_file=log_file, mip_start=mip_start, improve_heuristic=improve_heuristic,
-                        subtour_cuts=subtour_cuts)
+            sol = solve(instance, open_tour=open_tour, timeout_sec=time_limit, mip_gap=None,
+                        model_type=model_type, log_file=log_file, mip_start=mip_start,
+                        improve_heuristic=improve_heuristic, subtour_cuts=subtour_cuts)
 
             gap = None if sol['gap'] is None else 100 * sol['gap']
             if mip_start:
@@ -142,9 +147,12 @@ def solve_instances(dataset, num_cities_list, models, time_limit, open_tour=Fals
                 'nodes': sol['nodes'],
             }
             if improve_heuristic:
-                results[f'{num_cities} cities'][model_type]['num_heuristic_improvements'] = sol['improvements']
-            # the optimal route of the artist is saved once per instance (by the first model that solves it)
-            if sol['status'] == 'optimal' and 'optimal_route' not in results[f'{num_cities} cities']:
+                results[f'{num_cities} cities'][model_type]['num_heuristic_improvements'] = \
+                    sol['improvements']
+            # the optimal route of the artist is saved once per instance (by the first model
+            # that solves it)
+            if (sol['status'] == 'optimal'
+                    and 'optimal_route' not in results[f'{num_cities} cities']):
                 results[f'{num_cities} cities']['optimal_route'] = sol['route_names']['Artist']
             write_results(result_file, settings, results)  # save after every solve
 
@@ -163,4 +171,5 @@ def solve_instances(dataset, num_cities_list, models, time_limit, open_tour=Fals
 
 if __name__ == '__main__':
     for cuts, models in MODELS_PER_CUTS.items():
-        solve_instances(DATASET, NUM_CITIES, models, TIME_LIMIT, mip_start=MIP_START, improve_heuristic=IMPROVE_HEURISTIC, subtour_cuts=cuts)
+        solve_instances(DATASET, NUM_CITIES, models, TIME_LIMIT, mip_start=MIP_START,
+                        improve_heuristic=IMPROVE_HEURISTIC, subtour_cuts=cuts)

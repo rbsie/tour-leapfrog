@@ -9,10 +9,14 @@ The MTZ model with the MTZ constraint for the artist lifted as proposed by Desro
 - $d_{ij}$: distance from city $i$ to city $j$ in km, for $i, j \in V, \ i \neq j$.
 
 ## Variables
-- $w_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if the artist travels directly from city $i$ to city $j$, else $0$, for $i, j \in V, \ i \neq j$.
-- $u_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if stage A travels directly from city $i$ to city $j$, else $0$, for $i, j \in V, \ i \neq j$.
-- $v_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if stage B travels directly from city $i$ to city $j$, else $0$, for $i, j \in V, \ i \neq j$.
-- $x_i \in \lbrace 0, 1 \rbrace$: $1$, if the concert in city $i$ is played on stage A, $0$, if it is played on stage B, for $i \in N$.
+- $w_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if the artist travels directly from city $i$ to city $j$,
+  else $0$, for $i, j \in V, \ i \neq j$.
+- $u_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if stage A travels directly from city $i$ to city $j$,
+  else $0$, for $i, j \in V, \ i \neq j$.
+- $v_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if stage B travels directly from city $i$ to city $j$,
+  else $0$, for $i, j \in V, \ i \neq j$.
+- $x_i \in \lbrace 0, 1 \rbrace$: $1$, if the concert in city $i$ is played on stage A, $0$, if it
+  is played on stage B, for $i \in N$.
 - $y_i \in \lbrace 1, \dots, n \rbrace$: position of city $i$ in the artist's route, for $i \in N$.
 
 ## Model

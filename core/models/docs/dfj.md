@@ -1,6 +1,7 @@
 # DFJ Model (Dantzig-Fulkerson-Johnson)
 
-Subtours of the artist are eliminated with DFJ constraints, and new linking constraints connect the stages to the artist.
+Subtours of the artist are eliminated with DFJ constraints, and new linking constraints connect the
+stages to the artist.
 
 ## Sets and parameters
 - $n$: number of concert cities (without the depot).
@@ -10,10 +11,14 @@ Subtours of the artist are eliminated with DFJ constraints, and new linking cons
 - $d_{ij}$: distance from city $i$ to city $j$ in km, for $i, j \in V, \ i \neq j$.
 
 ## Variables
-- $w_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if the artist travels directly from city $i$ to city $j$, else $0$, for $i, j \in V, \ i \neq j$.
-- $u_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if stage A travels directly from city $i$ to city $j$, else $0$, for $i, j \in V, \ i \neq j$.
-- $v_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if stage B travels directly from city $i$ to city $j$, else $0$, for $i, j \in V, \ i \neq j$.
-- $x_i \in \lbrace 0, 1 \rbrace$: $1$, if the concert in city $i$ is played on stage A, $0$, if it is played on stage B, for $i \in N$.
+- $w_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if the artist travels directly from city $i$ to city $j$,
+  else $0$, for $i, j \in V, \ i \neq j$.
+- $u_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if stage A travels directly from city $i$ to city $j$,
+  else $0$, for $i, j \in V, \ i \neq j$.
+- $v_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if stage B travels directly from city $i$ to city $j$,
+  else $0$, for $i, j \in V, \ i \neq j$.
+- $x_i \in \lbrace 0, 1 \rbrace$: $1$, if the concert in city $i$ is played on stage A, $0$, if it
+  is played on stage B, for $i \in N$.
 
 ## Model
 
@@ -36,6 +41,11 @@ $$
 
 ## Summary
 - **DFJ constraints (15):** subtour elimination constraint.
-- **Lazy constraints:** there are $2^{n+1} - n - 3$ DFJ constraints, too many to add at once. Every integer solution is checked for subtours of the artist, and only the constraint (15) for the cities of a subtour is added. With the fractional subtour cuts, violated DFJ constraints are also separated at the LP solution of every node.
-- **Linking constraints (14):** replace (12) and (13), since the positions $y_i$ no longer exist. If the artist travels $i \to j \to k$, a stage travels directly from $i$ to $k$; which stage follows from $x_i$ by (7) and (8). The trips from and to the depot follow from (2), (3), (7) and (8).
+- **Lazy constraints:** there are $2^{n+1} - n - 3$ DFJ constraints, too many to add at once. Every
+  integer solution is checked for subtours of the artist, and only the constraint (15) for the
+  cities of a subtour is added. With the fractional subtour cuts, violated DFJ constraints are also
+  separated at the LP solution of every node.
+- **Linking constraints (14):** replace (12) and (13), since the positions $y_i$ no longer exist. If
+  the artist travels $i \to j \to k$, a stage travels directly from $i$ to $k$; which stage follows
+  from $x_i$ by (7) and (8). The trips from and to the depot follow from (2), (3), (7) and (8).
 

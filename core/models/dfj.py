@@ -38,7 +38,9 @@ def build_model(dist, n):
         x[i] = model.addVar(vtype=GRB.BINARY, name=f"x({i})")
 
     # (1) objective function: total distance of stage A, stage B and the artist
-    model.setObjective(gurobi_quicksum(dist[i, j] * (u[i, j] + v[i, j] + w[i, j]) for (i, j) in dist), GRB.MINIMIZE)
+    model.setObjective(
+        gurobi_quicksum(dist[i, j] * (u[i, j] + v[i, j] + w[i, j]) for (i, j) in dist),
+        GRB.MINIMIZE)
 
     # (2)-(4) the artist and both stages leave and enter the depot exactly once
     # stage A

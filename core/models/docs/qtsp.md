@@ -1,6 +1,8 @@
 # QTSP Model (Quadratic TSP)
 
-The problem as a quadratic travelling salesman problem. The routes of both stages follow from the artist's route, so the total distance only depends on which three cities the artist visits in a row. The model has no variables for the stages.
+The problem as a quadratic travelling salesman problem. The routes of both stages follow from the
+artist's route, so the total distance only depends on which three cities the artist visits in a row.
+The model has no variables for the stages.
 
 ## Sets and parameters
 - $n$: number of concert cities (without the depot).
@@ -8,14 +10,18 @@ The problem as a quadratic travelling salesman problem. The routes of both stage
 - $V = N \cup \lbrace 0 \rbrace$: all cities, where $0$ is the depot.
 - $S$: subset of the cities $V$, used in the subtour elimination constraints.
 - $d_{ij}$: distance from city $i$ to city $j$ in km, for $i, j \in V, \ i \neq j$.
-- $c_{ijk}$: cost of visiting the cities $i \to j \to k$ in a row, defined in (21), for $i, j, k \in V, \ i \neq j \neq k \neq i$.
+- $c_{ijk}$: cost of visiting the cities $i \to j \to k$ in a row, defined in (21), for
+  $i, j, k \in V, \ i \neq j \neq k \neq i$.
 
 ## Variables
-- $w_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if the artist travels directly from city $i$ to city $j$, else $0$, for $i, j \in V, \ i \neq j$.
-- $z_{ijk} \in \lbrace 0, 1 \rbrace$: $1$, if the artist travels $i \to j \to k$, else $0$, for $i, j, k \in V, \ i \neq j \neq k \neq i$.
+- $w_{ij} \in \lbrace 0, 1 \rbrace$: $1$, if the artist travels directly from city $i$ to city $j$,
+  else $0$, for $i, j \in V, \ i \neq j$.
+- $z_{ijk} \in \lbrace 0, 1 \rbrace$: $1$, if the artist travels $i \to j \to k$, else $0$, for
+  $i, j, k \in V, \ i \neq j \neq k \neq i$.
 
 ## The quadratic TSP
-In the QTSP, a cost $c_{ijk}$ is paid for every three cities $i \to j \to k$ that the tour visits in a row. With
+In the QTSP, a cost $c_{ijk}$ is paid for every three cities $i \to j \to k$ that the tour visits in
+a row. With
 
 $$
 c_{ijk} :=
@@ -43,6 +49,9 @@ $$
 $$
 
 ## Summary
-- **Objective (22):** the sum of the costs (21) of all three consecutive cities, i.e. the total distance of the artist and both stages.
-- **Artist (4), (5), (15):** the artist enters and leaves every city exactly once, and the DFJ constraints (15) eliminate subtours. They are added in the callback, as in the DFJ model.
-- **Linking constraints (23), (24):** if the artist travels $i \to j$, there is exactly one city $k$ after $j$ and exactly one city $k$ before $i$. This gives $z_{ijk} = w_{ij} \cdot w_{jk}$.
+- **Objective (22):** the sum of the costs (21) of all three consecutive cities, i.e. the total
+  distance of the artist and both stages.
+- **Artist (4), (5), (15):** the artist enters and leaves every city exactly once, and the DFJ
+  constraints (15) eliminate subtours. They are added in the callback, as in the DFJ model.
+- **Linking constraints (23), (24):** if the artist travels $i \to j$, there is exactly one city $k$
+  after $j$ and exactly one city $k$ before $i$. This gives $z_{ijk} = w_{ij} \cdot w_{jk}$.
