@@ -65,7 +65,7 @@ stage B: c2 → c4 → ... → cn
     (2-opt) in the Gurobi callback
   - `models/`: implementation of the MIP models
 - `scripts/`:
-  - `compare_models.py`: script to run the models; loggs and saves the results
+  - `compare_models.py`: script to run the models; logs and saves the results
 - `datasets/`: the city datasets
 
 ## Getting started
