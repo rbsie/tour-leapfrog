@@ -55,9 +55,9 @@ branch-and-bound tree, violated inequalities are added as cutting planes:
 
 1. **Subtour elimination constraints:** the DFJ constraint (15) for a set $S$ is equivalent to
 
-   $$
+   ```math
    \sum_{i \in S} \sum_{j \in V \setminus S} w_{ij} \geq 1 \qquad \forall S \subset V, \ 2 \leq |S| \leq n, \qquad (28)
-   $$
+   ```
 
    i.e. at least one trip of the artist leaves $S$. A set $S$ with the largest violation, i.e. with
    the smallest total value of the trips leaving $S$, can be found in polynomial time by computing a
