@@ -85,9 +85,20 @@ pip install -r requirements.txt
 ```
 
 ### Comparing the models
+To compare the available models, run
 ```bash
 python scripts/compare_models.py
 ```
+The default settings are currently set to:
+- `DATASET = 'eras_cities_all.csv'`: dataset
+- `NUM_CITIES = [15, 20]`: instance sizes; the first `NUM_CITIES` of the `DATASET` are used
+- `OPEN_TOUR = False`: if False, the depot approach is used with the first city of `DATASET` as the depot;
+ if True, a open tour with dummy depot is used
+- `TIMELIMIT=60*60` seconds
+- `MIP_GAP = None`: mip gap at which Gurobi stops
+- `MIP_START = True`: if True, the nearest neighbour heuristic is used as the initial solution
+- `IMPROVE_HEURISTIC = True`: if True, the 2-opt heuristic is applied to every new solution found
+- `MODELS_PER_CUTS= {'None': [], 'integer': ['QTSP'], 'fractional': ['QTSP', 'QTSP+']}`: models solved with each setting of the subtour cuts
 
 ### Own datasets
 To use your own datasets, use a CSV file with one row per city with the columns `city`, `country`,

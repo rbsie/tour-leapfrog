@@ -3,8 +3,8 @@ Comparison of all Models
 
 Every run is logged and the results are saved in a JSON file:
 - the complete Gurobi log of every instance and model is saved in
-  'scripts/logs/<timestamp>/<cities>_<model>.log'
-- the main results are saved in 'scripts/results/<timestamp>.json'
+  'scripts/logs/<timestamp>_<cuts>/<cities>_<model>.log'
+- the main results are saved in 'scripts/results/<timestamp>_<cuts>.json'
 
 Usage: python scripts/compare_models.py
 """
@@ -22,16 +22,19 @@ from core.solver import solve
 
 # settings
 DATASET = 'eras_cities_all.csv'
-NUM_CITIES = [10, 15, 20, 25, 30, 51]  # number of cities including the depot
+NUM_CITIES = [15, 20]  # number of cities including the depot
+OPEN_TOUR = False  # True: open tour without a depot (a dummy depot is used)
 
 TIME_LIMIT = 60 * 60  # seconds
+MIP_GAP = None  # relative MIP gap at which Gurobi stops, e.g. 0.01 = 1 % (None: Gurobi default)
 
 MIP_START = True  # True: the nearest neighbour route
 IMPROVE_HEURISTIC = True  # True: 2-opt heuristic applied to every new solution of Gurobi
 
 MODELS_PER_CUTS = {        # models solved with each setting of the subtour cuts
-    'integer': ['MTZ', 'DL', 'DFJ', 'S', 'QTSP'],
-    'fractional': ['DFJ', 'S', 'QTSP', 'QTSP+'],
+    'no_cuts': [],                   # available models: ['MTZ', 'DL'] (no subtour cuts needed)
+    'integer': ['QTSP'],             # available models: ['DFJ', 'S', 'QTSP'],
+    'fractional': ['QTSP', 'QTSP+'], # available models: ['DFJ', 'S', 'QTSP', 'QTSP+'],
 }
 
 # output folders
@@ -83,7 +86,7 @@ def write_results(result_file, settings, results):
     result_file.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
-def solve_instances(dataset, num_cities_list, models, time_limit, open_tour=False,
+def solve_instances(dataset, num_cities_list, models, time_limit, open_tour=False, mip_gap=None,
                     mip_start=False, improve_heuristic=False, subtour_cuts='integer'):
     """
     Solves every instance (the first k cities of the dataset) with every model, saves
@@ -98,10 +101,10 @@ def solve_instances(dataset, num_cities_list, models, time_limit, open_tour=Fals
 
     # one log folder and one result file per run of the script
     timestamp = datetime.now().strftime('%Y-%m-%d_%H-%M-%S')
-    log_dir = LOGS / f'{timestamp}'
+    log_dir = LOGS / f'{timestamp}_{subtour_cuts}'
     log_dir.mkdir(parents=True, exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
-    result_file = RESULTS / f'{timestamp}.json'
+    result_file = RESULTS / f'{timestamp}_{subtour_cuts}.json'
 
     # the same for all solves
     settings = {
@@ -109,6 +112,7 @@ def solve_instances(dataset, num_cities_list, models, time_limit, open_tour=Fals
         'tour': 'open (no depot)' if open_tour else 'depot (first city)',
         'solver': 'Gurobi',
         'time_limit_s': time_limit,
+        'mip_gap_%': None if mip_gap is None else 100 * mip_gap,
         'subtour_cuts': subtour_cuts,
         'mip_start': 'nearest neighbour' if mip_start else 'none',
         'improvement_heuristic': '2-opt' if improve_heuristic else 'none',
@@ -129,7 +133,7 @@ def solve_instances(dataset, num_cities_list, models, time_limit, open_tour=Fals
                 continue
             print(f"\n--- {num_cities} cities, model {model_type} ---")
             log_file = log_dir / f"{num_cities}_{model_type}.log"
-            sol = solve(instance, open_tour=open_tour, timeout_sec=time_limit, mip_gap=None,
+            sol = solve(instance, open_tour=open_tour, timeout_sec=time_limit, mip_gap=mip_gap,
                         model_type=model_type, log_file=log_file, mip_start=mip_start,
                         improve_heuristic=improve_heuristic, subtour_cuts=subtour_cuts)
 
@@ -169,5 +173,6 @@ def solve_instances(dataset, num_cities_list, models, time_limit, open_tour=Fals
 
 if __name__ == '__main__':
     for cuts, models in MODELS_PER_CUTS.items():
-        solve_instances(DATASET, NUM_CITIES, models, TIME_LIMIT, mip_start=MIP_START,
+        solve_instances(DATASET, NUM_CITIES, models, TIME_LIMIT, open_tour=OPEN_TOUR,
+                        mip_gap=MIP_GAP, mip_start=MIP_START,
                         improve_heuristic=IMPROVE_HEURISTIC, subtour_cuts=cuts)

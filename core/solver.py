@@ -177,7 +177,7 @@ def solve(cities_df, open_tour=False, timeout_sec=60, mip_gap=None, model_type="
         improve_heuristic: If True, every new integer solution is improved with the 2-opt heuristic
         subtour_cuts: 'integer' (subtour cuts only at integer solutions) or 'fractional'
             (also at the fractional LP solution of every node), for DFJ, S and QTSP;
-            QTSP+ is only available with 'fractional', MTZ and DL have no subtour cuts
+            QTSP+ is only available with 'fractional', MTZ and DL have no subtour cuts ('no_cuts')
     """
     # city data
     num_cities, city_names, distances = get_city_data(cities_df)
@@ -194,6 +194,9 @@ def solve(cities_df, open_tour=False, timeout_sec=60, mip_gap=None, model_type="
 
     if model_type == "QTSP+" and subtour_cuts != "fractional":
         raise RuntimeError("The model 'QTSP+' is only available with the subtour cuts "
+                           "'fractional'.")
+    if model_type in ("DFJ", "S", "QTSP") and subtour_cuts == "no_cuts":
+        raise RuntimeError(f"The model '{model_type}' needs the subtour cuts 'integer' or "
                            "'fractional'.")
 
     # start route of the nearest neighbour heuristic
