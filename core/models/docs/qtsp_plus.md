@@ -53,18 +53,19 @@ Fischer et al. [1] solve the QTSP with the following branch-and-cut algorithm. T
 contains no subtour elimination constraints. At the LP solution of every node in the
 branch-and-bound tree, violated inequalities are added as cutting planes:
 
-1. **Subtour elimination constraints:** the DFJ constraint (15) for a set $S$ is equivalent to
+**1. Subtour elimination constraints:** the DFJ constraint (15) for a set $S$ is equivalent to
 
-   ```math
-   \sum_{i \in S} \sum_{j \in V \setminus S} w_{ij} \geq 1 \qquad \forall S \subset V, \ 2 \leq |S| \leq n, \qquad (28)
-   ```
+$$
+\sum_{i \in S} \sum_{j \in V \setminus S} w_{ij} \geq 1 \qquad \forall S \subset V, \ 2 \leq |S| \leq n, \qquad (28)
+$$
 
-   i.e. at least one trip of the artist leaves $S$. A set $S$ with the largest violation, i.e. with
-   the smallest total value of the trips leaving $S$, can be found in polynomial time by computing a
-   minimum cut. If the value of the minimum cut is less than one, the strengthened constraint (27)
-   is added instead of the DFJ constraint.
-2. **Cutting planes:** the triangle inequalities (25) and (26) and the strengthened subtour
-   elimination constraints (27) for all sets with $|S| = 2$ are added by complete enumeration.
+i.e. at least one trip of the artist leaves $S$. A set $S$ with the largest violation, i.e. with the
+smallest total value of the trips leaving $S$, can be found in polynomial time by computing a
+minimum cut. If the value of the minimum cut is less than one, the strengthened constraint (27) is
+added instead of the DFJ constraint.
+
+**2. Cutting planes:** the triangle inequalities (25) and (26) and the strengthened subtour
+elimination constraints (27) for all sets with $|S| = 2$ are added by complete enumeration.
 
 Gurobi differentiates between cutting planes and lazy constraints. Cutting planes are added at the
 fractional LP solution of a node and only tighten the relaxation, while lazy constraints are added
